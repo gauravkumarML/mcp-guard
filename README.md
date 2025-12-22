@@ -44,6 +44,7 @@ delegations:
 
 For Claude desktop modify json to -
 
+```
 {
   "mcpServers": {
     "mcp_guard": {
@@ -56,3 +57,4 @@ For Claude desktop modify json to -
     }
   }
 }
+```
