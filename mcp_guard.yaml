@@ -1,0 +1,27 @@
+profiles:
+  default:
+    blocked_tools: []
+
+  readonly:
+    blocked_tools:
+      - create_ticket
+      - send_email
+
+  paranoid:
+    blocked_tools:
+      - read_repo
+      - create_ticket
+      - send_email
+
+# Delegations - configure to route tools to MCP servers
+
+delegations:
+  create_ticket:
+    server:
+      command: ["/usr/local/bin/npx"]
+      args: ["-y", "@modelcontextprotocol/server-github"]
+      env:
+        GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+    tool: "create_issue"
+    owner: "gauravkumarML"
+    repo: "rag"
